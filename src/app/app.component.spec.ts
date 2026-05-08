@@ -14,10 +14,10 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'gym-studio-project' title`, () => {
+  it(`should have isLoggedIn method`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('gym-studio-project');
+    expect(typeof app.isLoggedIn).toBe('function');
   });
 
   it('should render title', () => {

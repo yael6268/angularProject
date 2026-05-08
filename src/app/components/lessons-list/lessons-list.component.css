@@ -1,0 +1,36 @@
+.gallery-container {
+  padding: 20px;
+  direction: rtl;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.lesson-card {
+  transition: transform 0.2s;
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* דרישת המסמך: שיעור שהתחיל יוצג ברקע מודגש/צבע שונה */
+.started-lesson {
+  background-color: #e0e0e0; /*אפור בהיר או צבע כהה יותר*/
+  opacity: 0.9;
+  border: 1px solid #999;
+}
+
+.full-group {
+  color: red;
+  font-weight: bold;
+}
+
+.started-label {
+  color: #666;
+  font-style: italic;
+  font-size: 0.8rem;
+}

@@ -1,0 +1,33 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>כניסה למערכת הסטודיו</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup] ="loginForm" (ngSubmit)="onSubmit()">
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>שם משתמש</mat-label>
+          <input matInput formControlName="username" placeholder="הכנס שם משתמש">
+          <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+            שם משתמש הוא שדה חובה
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>סיסמה</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="הכנס סיסמה">
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            סיסמה היא שדה חובה
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" class="full-width" type="submit" [disabled]="loginForm.invalid">
+          התחברות
+        </button>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

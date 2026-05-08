@@ -1,0 +1,37 @@
+<h2 mat-dialog-title dir="rtl">{{ isViewMode ? 'פרטי נרשמת' : 'הוספת נרשמת חדשה' }}</h2>
+
+<mat-dialog-content [formGroup]="registrationForm" dir="rtl">
+  <div style="display: flex; flex-direction: column; gap: 15px; padding-top: 10px;">
+    
+    <mat-form-field appearance="outline">
+      <mat-label>שם פרטי</mat-label>
+      <input matInput formControlName="firstName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>שם משפחה</mat-label>
+      <input matInput formControlName="lastName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>טלפון</mat-label>
+      <input matInput formControlName="phone">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>תעודת זהות</mat-label>
+      <input matInput formControlName="idNumber">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>שיעור</mat-label>
+      <input matInput formControlName="lessonName">
+    </mat-form-field>
+
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" dir="rtl">
+  <button mat-button (click)="onCancel()">סגור</button>
+  <button *ngIf="!isViewMode" mat-raised-button color="primary" (click)="onSubmit()">שמירה</button>
+</mat-dialog-actions>

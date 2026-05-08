@@ -1,0 +1,66 @@
+<div class="registration-container">
+  <div class="header-actions">
+    <h2>ניהול נרשמות לסטודיו</h2>
+    <button mat-raised-button color="primary" (click)="openAddRegistrationDialog()">
+      <mat-icon>add</mat-icon>
+      הוספת נרשמת חדשה
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="registrations" class="registration-table">
+    <!-- שם פרטי -->
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef>שם פרטי</th>
+      <td mat-cell *matCellDef="let element">{{ element.firstName }}</td>
+    </ng-container>
+
+    <!-- שם משפחה -->
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef>שם משפחה</th>
+      <td mat-cell *matCellDef="let element">{{ element.lastName }}</td>
+    </ng-container>
+
+    <!-- טלפון -->
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>טלפון</th>
+      <td mat-cell *matCellDef="let element">{{ element.phone }}</td>
+    </ng-container>
+
+    <!-- מזהה -->
+    <ng-container matColumnDef="idNumber">
+      <th mat-header-cell *matHeaderCellDef>מזהה</th>
+      <td mat-cell *matCellDef="let element">{{ element.idNumber }}</td>
+    </ng-container>
+
+    <!-- שם שיעור -->
+    <ng-container matColumnDef="lessonName">
+      <th mat-header-cell *matHeaderCellDef>שם שיעור</th>
+      <td mat-cell *matCellDef="let element">{{ element.lessonName }}</td>
+    </ng-container>
+
+    <!-- תשלום -->
+    <ng-container matColumnDef="isPaid">
+      <th mat-header-cell *matHeaderCellDef>תשלום</th>
+      <td mat-cell *matCellDef="let element">
+        <span *ngIf="element.isPaid" class="paid">✓ שולם</span>
+        <span *ngIf="!element.isPaid" class="not-paid">✗ לא שולם</span>
+      </td>
+    </ng-container>
+
+    <!-- פעולות -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>פעולות</th>
+      <td mat-cell *matCellDef="let element; let i = index">
+        <button mat-icon-button (click)="openViewDetailsDialog(element)" matTooltip="צפייה בפרטים">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button (click)="deleteRegistration(i)" matTooltip="מחיקה">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div> 
